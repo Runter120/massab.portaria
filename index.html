@@ -9,6 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/style.css">
+  <style>
+    /* Motorista não vê o Setor; operador (e qualquer outro caso) continua vendo */
+    body[data-perfil="motorista"] .so-operador { display: none !important; }
+  </style>
+  <script>
+    /* Registra o perfil escolhido na tela inicial, sem depender do main.js */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-action="perfil"]');
+      if (b) document.body.setAttribute('data-perfil', b.getAttribute('data-arg'));
+    }, true);
+  </script>
   <script type="module" src="JS/main.js"></script>
 </head>
 <body>
@@ -124,7 +135,7 @@
     <!-- ===== ABA AGENDAR (2 etapas) ===== -->
     <section id="view-agendar" class="fade-in">
       <div class="stepper">
-        <button id="pill-1" class="pill is-ativo" data-action="etapa" data-arg="1">1. Setor e operação</button>
+        <button id="pill-1" class="pill is-ativo" data-action="etapa" data-arg="1">1. <span class="so-operador">Setor e </span>operação</button>
         <svg class="icone icone--suave"><use href="#i-seta"/></svg>
         <button id="pill-2" class="pill" data-action="etapa" data-arg="2">2. Dados e horário</button>
       </div>
@@ -132,9 +143,9 @@
       <!-- Etapa 1 -->
       <div id="etapa-1" class="card card--estreito fade-in">
         <h1 class="titulo">Qual o tipo de operação?</h1>
-        <p class="subtitulo">Escolha o setor e a operação para ver as datas e horários disponíveis.</p>
+        <p class="subtitulo">Escolha <span class="so-operador">o setor e </span>a operação para ver as datas e horários disponíveis.</p>
         <div class="form-pilha form-pilha--grande">
-          <label class="campo"><span>Setor</span>
+          <label class="campo so-operador"><span>Setor</span>
             <select id="select-setor" class="input" data-lista="setores"></select></label>
           <div class="campo">
             <span>Operação</span>
@@ -155,7 +166,7 @@
         <div class="card__topo">
           <button type="button" class="btn btn--link" data-action="etapa" data-arg="1"><svg class="icone"><use href="#i-voltar"/></svg>Voltar</button>
           <div class="card__tags">
-            <span id="summary-setor" class="tag"></span>
+            <span id="summary-setor" class="tag so-operador"></span>
             <span id="summary-operacao" class="tag tag--marca"></span>
           </div>
         </div>
