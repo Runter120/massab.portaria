@@ -5,6 +5,7 @@ import {
   sessao, agendamentosParaPesagem, buscarAgendamento, salvarPesagens, aoMudarAgendamentos,
   TIPOS_PESAGEM, calcularPesagem, numero, kg, diferencaKg, dataHora,
 } from './agendamentos.js';
+import { statusDe, definirStatus, aoMudarStatus } from './monitoramento.js';
 
 const estado = { id: null, rascunho: [], alterado: false };
 
@@ -38,6 +39,7 @@ export function renderPesagem() {
   const termo = $('#pes-busca').value.toLowerCase().trim();
   const situacao = $('#pes-filtro').value;   // TODOS | SEM | COM
   const lista = agendamentosParaPesagem()
+    .filter((a) => statusDe(a.id) === 'PESAGEM')   // só quem está com status "Pesagem" no monitoramento
     .filter((a) => situacao === 'TODOS' || (situacao === 'COM') === Boolean(a.pesagens?.length))
     .filter((a) => [a.id, a.motorista, a.placaCavalo, a.placaCarreta, a.transportadora].some((t) => String(t ?? '').toLowerCase().includes(termo)))
     .sort((x, y) => `${x.data} ${x.horario}`.localeCompare(`${y.data} ${y.horario}`));
@@ -50,6 +52,7 @@ export function renderPesagem() {
 
 // Novo agendamento, cancelamento ou alteração em outra aba: a lista de pesagem se atualiza sozinha
 aoMudarAgendamentos(renderPesagem);
+aoMudarStatus(renderPesagem);   // status mudou no monitoramento: o veículo sai ou volta para esta lista
 
 // ---------- Modal "Controle de Pesagem" ----------
 export function validarFormulario() {
@@ -142,11 +145,17 @@ export function salvarPesagem() {
     toast('Clique em Adicionar para incluir o peso digitado antes de salvar.');
     return;
   }
+  const antes = buscarAgendamento(estado.id)?.pesagens?.length ?? 0;
   if (!salvarPesagens(estado.id, estado.rascunho)) {
     toast('Não foi possível salvar: memória do navegador cheia.');
     return;
   }
   fechar('modal-pesagem');
+  // Recebeu pesagem nova: sai da tela de Pesagem e vai para o Monitoramento como "Pendente de Fluxo"
+  if (estado.rascunho.length > antes && definirStatus(estado.id, 'PENDENTE_FLUXO')) {
+    toast(`Pesagem do protocolo ${estado.id} salva. Enviado ao Monitoramento: Pendente de Fluxo.`);
+    return;
+  }
   renderPesagem();
   toast(`Pesagem do protocolo ${estado.id} salva.`);
 }
