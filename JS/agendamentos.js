@@ -305,6 +305,22 @@ export function salvarPesagens(id, pesagens) {
   return false;
 }
 
+// Troca setor e/ou operação de um agendamento já existente (usado no detalhe do Monitoramento).
+// Se mudar de setor, confere se há vaga no mesmo dia e horário do novo setor.
+// Devolve true | 'LOTADO' | false (memória do navegador cheia).
+export function alterarSetorOperacao(id, setor, operacao) {
+  const a = buscarAgendamento(id);
+  if (!a) return false;
+  if (a.setor === setor && a.operacao === operacao) return true;
+  if (a.setor !== setor && (ocupacao(a.data, setor)[a.horario] || 0) >= VAGAS[a.horario]) return 'LOTADO';
+  const anterior = { setor: a.setor, operacao: a.operacao };
+  a.setor = setor;
+  a.operacao = operacao;
+  if (salvar()) return true;
+  Object.assign(a, anterior);
+  return false;
+}
+
 // Bloco "Pesagens" do comprovante: só aparece para o operador
 const blocoPesagens = (a) => {
   const lista = a.pesagens ?? [];
