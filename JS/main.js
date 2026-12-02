@@ -103,6 +103,12 @@ document.addEventListener('click', (evento) => {
   if (botao) acoes[botao.dataset.action]?.(botao.dataset.arg);
 });
 
+// Esc fecha o Detalhe do Monitoramento (sem fechar junto o alerta de documentação, que tem o próprio Esc)
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !$('#modal-alerta-doc').hidden) return;
+  if (!$('#modal-monitoramento').hidden) fechar('modal-monitoramento');
+}, true);   // fase de captura: roda antes do Esc do alerta, que fecha o alerta na sequência
+
 // ---------- Formulários e campos ----------
 $('#form-login').addEventListener('submit', entrar);
 $('#form-agendamento').addEventListener('submit', confirmarAgendamento);
