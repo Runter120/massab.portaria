@@ -130,7 +130,7 @@
     <!-- ===== ABA AGENDAR (2 etapas) ===== -->
     <section id="view-agendar" class="fade-in">
       <div class="stepper">
-        <button id="pill-1" class="pill is-ativo" data-action="etapa" data-arg="1">1. Setor e operação</button>
+        <button id="pill-1" class="pill is-ativo" data-action="etapa" data-arg="1"><span id="pill-1-txt">1. Setor e operação</span></button>
         <svg class="icone icone--suave"><use href="#i-seta"/></svg>
         <button id="pill-2" class="pill" data-action="etapa" data-arg="2">2. Dados e horário</button>
       </div>
@@ -138,9 +138,9 @@
       <!-- Etapa 1 -->
       <div id="etapa-1" class="card card--estreito fade-in">
         <h1 class="titulo">Qual o tipo de operação?</h1>
-        <p class="subtitulo">Escolha o setor e a operação para ver as datas e horários disponíveis.</p>
+        <p class="subtitulo"><span id="sub-etapa1">Escolha o setor e a operação para ver as datas e horários disponíveis.</span></p>
         <div class="form-pilha form-pilha--grande">
-          <label class="campo"><span>Setor</span>
+          <label class="campo" id="campo-setor"><span>Setor</span>
             <select id="select-setor" class="input" data-lista="setores"></select></label>
           <div class="campo">
             <span>Operação</span>
