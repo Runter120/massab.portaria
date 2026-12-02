@@ -3,27 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#047857">
-  <meta name="format-detection" content="telephone=no">
   <title>MCASSAB | Agenda de Portaria</title>
-
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 385 380'%3E%3Crect width='385' height='380' rx='90' fill='%23065540'/%3E%3Cpath d='M118 238V148a15 15 0 0 1 26-10l48 48 48-48a15 15 0 0 1 26 10v90' fill='none' stroke='%23e7e5e2' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='248' y1='188' x2='262' y2='188' stroke='%23e7e5e2' stroke-width='22' stroke-linecap='round'/%3E%3Cline x1='248' y1='238' x2='262' y2='238' stroke='%23e7e5e2' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/style.css?v=2">
-  
-  <style>
-    /* Motorista não vê o Setor; operador (e qualquer outro caso) continua vendo */
-    body[data-perfil="motorista"] .so-operador { display: none !important; }
-  </style>
-  <script>
-    /* Registra o perfil escolhido na tela inicial, sem depender do main.js */
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-action="perfil"]');
-      if (b) document.body.setAttribute('data-perfil', b.getAttribute('data-arg'));
-    }, true);
-  </script>
+  <link rel="stylesheet" href="CSS/style.css">
   <script type="module" src="JS/main.js"></script>
 </head>
 <body>
@@ -88,9 +79,9 @@
       </header>
       <form id="form-login" class="modal__corpo">
         <label class="campo"><span>CNPJ ou E-mail Corporativo</span>
-          <input class="input" type="text" placeholder="CNPJ ou e-mail corporativo" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+          <input class="input" type="text" placeholder="CNPJ ou e-mail corporativo" required></label>
         <label class="campo"><span>Senha</span>
-          <input class="input" type="password" placeholder="Senha" autocomplete="current-password" required></label>
+          <input class="input" type="password" placeholder="Senha" required></label>
         <button type="submit" class="btn btn--primario btn--bloco">Acessar Portal</button>
         <button type="button" class="btn btn--link btn--bloco" data-action="sair">Voltar</button>
       </form>
@@ -139,7 +130,7 @@
     <!-- ===== ABA AGENDAR (2 etapas) ===== -->
     <section id="view-agendar" class="fade-in">
       <div class="stepper">
-        <button id="pill-1" class="pill is-ativo" data-action="etapa" data-arg="1">1. <span class="so-operador">Setor e </span>operação</button>
+        <button id="pill-1" class="pill is-ativo" data-action="etapa" data-arg="1">1. Setor e operação</button>
         <svg class="icone icone--suave"><use href="#i-seta"/></svg>
         <button id="pill-2" class="pill" data-action="etapa" data-arg="2">2. Dados e horário</button>
       </div>
@@ -147,9 +138,9 @@
       <!-- Etapa 1 -->
       <div id="etapa-1" class="card card--estreito fade-in">
         <h1 class="titulo">Qual o tipo de operação?</h1>
-        <p class="subtitulo">Escolha <span class="so-operador">o setor e </span>a operação para ver as datas e horários disponíveis.</p>
+        <p class="subtitulo">Escolha o setor e a operação para ver as datas e horários disponíveis.</p>
         <div class="form-pilha form-pilha--grande">
-          <label class="campo so-operador"><span>Setor</span>
+          <label class="campo"><span>Setor</span>
             <select id="select-setor" class="input" data-lista="setores"></select></label>
           <div class="campo">
             <span>Operação</span>
@@ -170,7 +161,7 @@
         <div class="card__topo">
           <button type="button" class="btn btn--link" data-action="etapa" data-arg="1"><svg class="icone"><use href="#i-voltar"/></svg>Voltar</button>
           <div class="card__tags">
-            <span id="summary-setor" class="tag so-operador"></span>
+            <span id="summary-setor" class="tag"></span>
             <span id="summary-operacao" class="tag tag--marca"></span>
           </div>
         </div>
@@ -198,22 +189,22 @@
             <p class="secao-sub">Preencha os dados de identificação para liberação na portaria MCASSAB.</p>
             <div class="grid-form">
               <label class="campo col-2-sm"><span>Nome do Motorista *</span>
-                <input type="text" id="input-motorista" class="input" autocomplete="off" autocapitalize="words" required placeholder="Ex: Carlos Eduardo Silva"></label>
+                <input type="text" id="input-motorista" class="input" required placeholder="Ex: Carlos Eduardo Silva"></label>
               <label class="campo"><span>CPF do Motorista *</span>
-                <input type="text" id="input-cpf" class="input" required inputmode="numeric" autocomplete="off" maxlength="14" data-mascara="cpf" placeholder="000.000.000-00"></label>
+                <input type="text" id="input-cpf" class="input" required maxlength="14" data-mascara="cpf" placeholder="000.000.000-00"></label>
               <label class="campo"><span>Transportadora *</span>
-                <input type="text" id="input-transportadora" class="input" autocomplete="off" autocapitalize="words" required placeholder="Nome da transportadora"></label>
+                <input type="text" id="input-transportadora" class="input" required placeholder="Nome da transportadora"></label>
               <label class="campo"><span>Tipo de Veículo *</span>
                 <select id="select-veiculo" class="input" required>
                   <option>Truck</option><option>Carreta</option><option>Bitrem / Rodotrem</option>
                   <option>VUC ou 3/4</option><option>Van</option><option>Utilitário</option>
                 </select></label>
               <label class="campo"><span>Placa do Cavalo *</span>
-                <input type="text" id="input-placa-cavalo" class="input input--placa" required autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="8" data-mascara="placa" placeholder="ABC-1D23"></label>
+                <input type="text" id="input-placa-cavalo" class="input input--placa" required maxlength="8" data-mascara="placa" placeholder="ABC-1D23"></label>
               <label class="campo"><span>Placa da Carreta <small>(opcional)</small></span>
-                <input type="text" id="input-placa-carreta" class="input input--placa" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="8" data-mascara="placa" placeholder="XYZ-9E87"></label>
+                <input type="text" id="input-placa-carreta" class="input input--placa" maxlength="8" data-mascara="placa" placeholder="XYZ-9E87"></label>
               <label class="campo col-cheia"><span>Número da Nota Fiscal / Pedido / Ordem de Coleta *</span>
-                <input type="text" id="input-nf" class="input" autocomplete="off" required placeholder="Ex: NF 104592 / Pedido 8841"></label>
+                <input type="text" id="input-nf" class="input" required placeholder="Ex: NF 104592 / Pedido 8841"></label>
               <!-- Só aparece (e só é obrigatório) quando a operação é Descarregar -->
               <div id="campo-foto" class="campo col-cheia" hidden>
                 <span>Anexar Foto da Nota Fiscal *</span>
@@ -253,7 +244,7 @@
         </div>
         <label class="busca">
           <svg class="icone"><use href="#i-busca"/></svg>
-          <input type="text" id="busca-agendamentos" class="input" enterkeyhint="search" autocomplete="off" placeholder="Buscar por protocolo, placa, motorista ou NF...">
+          <input type="text" id="busca-agendamentos" class="input" placeholder="Buscar por protocolo, placa, motorista ou NF...">
         </label>
       </div>
 
@@ -287,7 +278,7 @@
         <div class="campo"><span>Buscar</span>
           <label class="busca">
             <svg class="icone"><use href="#i-busca"/></svg>
-            <input type="text" id="mon-busca" class="input" enterkeyhint="search" autocomplete="off" placeholder="Protocolo, placa, motorista ou dispositivo...">
+            <input type="text" id="mon-busca" class="input" placeholder="Protocolo, placa, motorista ou dispositivo...">
           </label></div>
       </div>
 
@@ -333,7 +324,7 @@
         <div class="campo"><span>Buscar</span>
           <label class="busca">
             <svg class="icone"><use href="#i-busca"/></svg>
-            <input type="text" id="pes-busca" class="input" enterkeyhint="search" autocomplete="off" placeholder="Protocolo, placa, motorista ou transportadora...">
+            <input type="text" id="pes-busca" class="input" placeholder="Protocolo, placa, motorista ou transportadora...">
           </label></div>
       </div>
 
