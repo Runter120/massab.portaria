@@ -61,6 +61,14 @@ export function aplicarPerfil(perfil) {
   sessao.motorista = null;
   $('#nav-monitoramento').hidden = perfil !== 'operador';
   $('#nav-pesagem').hidden = perfil !== 'operador';
+  // Motorista só escolhe Carregar/Descarregar; o setor fica a cargo do operador.
+  const ehMotorista = perfil === 'motorista';
+  $('#campo-setor').hidden = ehMotorista;
+  if (ehMotorista) $('#select-setor').selectedIndex = 0;
+  $('#pill-1-txt').textContent = ehMotorista ? '1. Operação' : '1. Setor e operação';
+  $('#sub-etapa1').textContent = ehMotorista
+    ? 'Escolha a operação para ver as datas e horários disponíveis.'
+    : 'Escolha o setor e a operação para ver as datas e horários disponíveis.';
   atualizarBadge();
   renderAgendamentos();
 }
@@ -76,6 +84,7 @@ export function irParaEtapa(n) {
   if (n === 2) {
     if (!estado.operacao) { $('#op-error-msg').hidden = false; return; }
     $('#summary-setor').textContent = $('#select-setor').value;
+    $('#summary-setor').hidden = sessao.perfil === 'motorista';
     $('#summary-operacao').textContent = estado.operacao;
     const descarregar = estado.operacao === 'Descarregar';
     $('#campo-foto').hidden = !descarregar;       // foto só no descarregamento
@@ -152,7 +161,7 @@ export function renderHorarios() {
 
   const total = Object.values(VAGAS).reduce((soma, n) => soma + n, 0);
   const sobra = horas.reduce((soma, h) => soma + Math.max(0, livres(h)), 0);
-  $('#vagas-contador').textContent = `${sobra} de ${total} vagas livres neste dia e setor`;
+  $('#vagas-contador').textContent = `${sobra} de ${total} vagas livres neste dia${sessao.perfil === 'motorista' ? '' : ' e setor'}`;
 
   $('#horarios-grid').innerHTML = horas.map((h) => {
     const n = livres(h);
