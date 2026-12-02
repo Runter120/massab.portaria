@@ -499,11 +499,7 @@ textarea.input { resize: none; }
   .campo > span:first-child { font-size: 0.9375rem; }
   .erro { font-size: 0.8125rem; }
 
-  /* --- Navbar --- */
-  .navbar__inner { height: 4.25rem; }
-  .nav { gap: 0.75rem; }
-  .nav__item { min-height: 2.75rem; padding: 0.5rem 1.125rem; font-size: 1rem; }
-  .contador { font-size: 12px; padding: 0 0.5rem; }
+  /* --- Navbar: o menu de duas linhas (<900px) e o compacto (>=900px) estão mais abaixo --- */
   .navbar__sair { margin-right: 0; }
 
   /* --- Formulários: 2 colunas em toda a faixa (inclusive 1024px) --- */
@@ -580,7 +576,6 @@ textarea.input { resize: none; }
 /* Tablet em modo paisagem (tela baixa): aproveita melhor a altura */
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
   .pagina { padding-block: 1.25rem; }
-  .navbar__inner { height: 3.75rem; }
   .stats { grid-template-columns: repeat(6, 1fr); gap: 0.75rem; }
   .stat { padding: 0.875rem; }
   .stat__valor { font-size: 1.5rem; }
@@ -595,3 +590,133 @@ textarea.input { resize: none; }
   .barra { flex-direction: column; align-items: stretch; }
   .barra .busca { width: 100%; }
 }
+
+
+/* ==========================================================================
+   NAVBAR RESPONSIVA
+   - ate 899px (celular e tablet em pe): duas linhas -> marca + Sair em cima,
+     abas embaixo (4 abas nao cabem numa linha so)
+   - 900px a 1024px (tablet deitado): linha unica, so mais compacta
+   ========================================================================== */
+@media (max-width: 899px) {
+  .navbar__inner { height: auto; min-height: 3.5rem; flex-wrap: wrap; align-items: center; }
+  .navbar__esq { display: contents; }            /* marca e abas viram filhos diretos da barra */
+  .navbar__divisor, .navbar__modulo { display: none; }
+  .marca { order: 1; min-height: 3.5rem; }
+  .navbar__sair { order: 2; margin: 0 0 0 auto; min-height: 2.75rem; flex-direction: row; }
+  .nav { order: 3; flex: 0 0 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.25rem; padding-bottom: 0.5rem; }
+
+  /* abas em formato "app": icone em cima, texto embaixo */
+  .nav > .nav__item {
+    position: relative; flex-direction: column; justify-content: center; gap: 0.125rem;
+    min-height: 3.25rem; padding: 0.375rem 0.25rem; font-size: 0.75rem; line-height: 1.15; text-align: center;
+  }
+  .nav > .nav__item .icone { width: 1.25rem; height: 1.25rem; }
+  .nav > .nav__item > span:not(.contador) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav > .nav__item .contador { position: absolute; top: 0.25rem; left: calc(50% + 0.5rem); font-size: 10px; line-height: 1.4; }
+}
+@media (min-width: 640px) and (max-width: 899px) {   /* tablet em pe: icone e texto lado a lado */
+  .nav > .nav__item { flex-direction: row; gap: 0.5rem; font-size: 0.9375rem; }
+  .nav > .nav__item .contador { position: static; font-size: 12px; }
+}
+@media (min-width: 900px) and (max-width: 1024px) {
+  .navbar__divisor, .navbar__modulo { display: none; }
+  .navbar__esq { gap: 1rem; }
+  .nav { gap: 0.25rem; }
+  .nav__item { padding: 0.5rem 0.75rem; font-size: 0.9375rem; }
+}
+
+/* ==========================================================================
+   TABELAS (celular e tablet): largura minima + rolagem horizontal suave
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .tabela-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .card--tabela .tabela { min-width: 44rem; }
+  .pes-tabela .tabela { min-width: 30rem; }
+  .tabela th { white-space: nowrap; }
+}
+
+/* ==========================================================================
+   SMARTPHONE (ate 767px) — ajustes gerais
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* toque confortavel; 16px nos campos evita o zoom automatico do iPhone */
+  .btn { min-height: 3rem; font-size: 1rem; }
+  .btn--sm { min-height: 2.75rem; font-size: 0.9375rem; }
+  .btn--grande { min-height: 3.5rem; }
+  .input { min-height: 3rem; font-size: 1rem; }
+  .campo > span:first-child { font-size: 0.9375rem; }
+  .opcao { min-height: 3.5rem; font-size: 1rem; }
+  .horario { min-height: 3rem; font-size: 1rem; }
+  .chip { min-height: 2.5rem; font-size: 0.9375rem; }
+  .pill { font-size: 0.9375rem; }
+
+  /* botoes do topo das telas quebram linha em vez de estourar */
+  .acoes { flex-wrap: wrap; }
+  .acoes .btn { flex: 1 1 auto; }
+
+  /* modais: rodape com botoes largos, titulo que pode quebrar linha */
+  .modal__titulo { flex-wrap: wrap; gap: 0.25rem 0.5rem; min-width: 0; }
+  .modal__fechar { padding: 0.5rem; margin: -0.5rem; }
+  .modal__rodape { flex-wrap: wrap; }
+  .modal__rodape .btn { flex: 1 1 8rem; }
+  .pes-aviso { flex: 0 0 100%; margin-right: 0; text-align: center; }
+  .modal--pesagem { max-height: calc(100dvh - 2rem); }
+
+  /* aviso (toast) ocupa a largura da tela */
+  .toast { left: 1rem; right: 1rem; bottom: 1rem; justify-content: center; }
+}
+
+/* ==========================================================================
+   SMARTPHONE estreito (ate 639px)
+   ========================================================================== */
+@media (max-width: 639px) {
+  .pagina { padding-block: 1rem 2rem; }
+  .pagina__topo { margin-bottom: 1.25rem; }
+  .subtitulo { font-size: 0.9375rem; }
+
+  .card { padding: 1.25rem; }
+  .card--tabela { padding: 0; }
+  .barra { padding: 0.875rem; }
+  .item { padding: 1rem; }
+
+  /* contadores do monitoramento: 2 colunas; o ultimo card impar ocupa a linha toda */
+  .stats { gap: 0.625rem; }
+  .stat { padding: 0.875rem; min-height: 4.5rem; }
+  .stat:last-child:nth-child(odd) { grid-column: span 2; }
+
+  .modal__topo { padding: 0.875rem 1.25rem; }
+  .modal__corpo { padding: 1.25rem; }
+  .modal__rodape { padding: 0.875rem 1.25rem; }
+  .modal--centro { padding: 1.5rem 1.25rem; }
+  .overlay { padding: 0.75rem; }
+
+  .pes-totais { gap: 0.75rem; padding: 0.75rem; }
+  .pes-totais strong { font-size: 1.125rem; }
+
+  .tela-inicial__card { padding: 2rem 1.25rem; }
+  .tela-inicial__marca { font-size: 2.5rem; }
+  .tela-inicial__icone { width: 3rem; height: 3rem; }
+}
+
+/* ==========================================================================
+   Modais e tela inicial rolaveis quando a tela e baixa (celular deitado etc.)
+   ========================================================================== */
+@media (max-width: 767px), (max-height: 520px) and (orientation: landscape) {
+  .overlay { align-items: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .overlay > .modal, .overlay > .tela-inicial__card { margin-block: auto; }   /* centraliza quando sobra espaco */
+}
+
+/* Celular deitado: menu rola junto com a pagina para sobrar altura */
+@media (max-height: 520px) and (orientation: landscape) {
+  .navbar { position: static; }
+  .pagina { padding-block: 1rem; }
+  .modal__corpo { padding-block: 1rem; }
+  .overlay { padding: 0.5rem; }
+}
+
+/* ==========================================================================
+   Base mobile
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* iOS nao aumenta o texto ao girar */
+@supports (height: 100dvh) { body { min-height: 100dvh; } }         /* barra de enderecos do celular */
