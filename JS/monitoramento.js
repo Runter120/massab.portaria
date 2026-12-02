@@ -1,6 +1,6 @@
 // Monitoramento (somente operador): cards, tabela com filtros, paginação e detalhe.
-import { $, esc, campo, toast, abrir, fechar, formatDataBR, carregarJSON, salvarJSON, baixarCSV } from './utils.js';
-import { todosAgendamentos, aoMudarAgendamentos } from './agendamentos.js';
+import { $, esc, campo, toast, abrir, fechar, formatDataBR, carregarJSON, salvarJSON, baixarCSV, SETORES } from './utils.js';
+import { todosAgendamentos, aoMudarAgendamentos, alterarSetorOperacao } from './agendamentos.js';
 
 // v4: aqui ficam só os dados do monitoramento (status, dispositivo, observação). Quem aparece na lista vem dos agendamentos.
 const CHAVE = 'mcassab_portaria_monitoramento_v4';
@@ -209,8 +209,15 @@ export function abrirDetalhe(id) {
     <div class="dados-grid">
       ${campo('Motorista', m.motorista, 'dado--largo')}
       ${campo('Transportadora', m.transportadora)}${campo('Placa', m.placa)}
-      ${campo('Setor / Operação', `${m.setor} · ${m.operacao}`)}${campo('Janela', `${formatDataBR(m.data)} às ${m.horario}`)}
+      ${campo('Janela', `${formatDataBR(m.data)} às ${m.horario}`)}
       ${campo('Dispositivo', m.dispositivo, 'mono')}${campo('Última atualização', dataHora(m.atualizadoEm))}
+    </div>
+    <hr>
+    <div class="dados-grid">
+      <label class="campo"><span>Setor</span>
+        <select id="mon-edit-setor" class="input">${SETORES.map((x) => `<option value="${esc(x)}"${x === m.setor ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+      <label class="campo"><span>Operação</span>
+        <select id="mon-edit-operacao" class="input">${['Carregar', 'Descarregar'].map((x) => `<option value="${x}"${x === m.operacao ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
     </div>
     <hr>
     <div class="campo">
@@ -221,7 +228,8 @@ export function abrirDetalhe(id) {
     <label class="campo"><span>Observação</span>
       <textarea id="mon-edit-obs" class="input" rows="3" placeholder="Registre detalhes sobre este monitoramento...">${esc(m.obs)}</textarea></label>`;
   // Avisa o operador quando ele escolhe um status diferente do atual (nada é salvo até clicar em Salvar)
-  $('#mon-modal-body').onchange = () => {
+  $('#mon-modal-body').onchange = (e) => {
+    if (e.target.name !== 'mon-status') return;   // setor/operação têm aviso próprio
     const novo = $('input[name="mon-status"]:checked').value;
     const aviso = $('#mon-status-aviso');
     aviso.hidden = novo === m.status;
@@ -233,6 +241,10 @@ export function abrirDetalhe(id) {
 export function salvarDetalhe() {
   const m = estado.lista.find((x) => x.id === estado.editando);
   if (!m) return;
+  // Setor / operação ficam no próprio agendamento; se algo falhar, nada é salvo
+  const resultado = alterarSetorOperacao(m.id, $('#mon-edit-setor').value, $('#mon-edit-operacao').value);
+  if (resultado === 'LOTADO') return toast(`Não há vaga em ${$('#mon-edit-setor').value} para ${formatDataBR(m.data)} às ${m.horario}. Escolha outro setor.`);
+  if (!resultado) return toast('Não foi possível salvar: memória do navegador cheia.');
   Object.assign(ajustes[m.id], { status: $('input[name="mon-status"]:checked').value, obs: $('#mon-edit-obs').value.trim(), atualizadoEm: new Date().toISOString() });
   salvar();
   sincronizar();
