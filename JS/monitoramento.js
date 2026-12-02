@@ -15,6 +15,7 @@ export const STATUS = {
   JORNADA_REPROVADA: 'Jornada reprovada',
   ENTRADA_LIBERADA: 'Entrada liberada',
   PESAGEM: 'Pesagem',
+  PENDENTE_FLUXO: 'Pendente de Fluxo',
 };
 const ALERTAS = ['DOC_INVALIDADA', 'JORNADA_REPROVADA'];
 
@@ -26,6 +27,7 @@ const STATUS_INFO = {
   JORNADA_REPROVADA: { icone: 'relogio',    ajuda: 'Jornada fora das regras permitidas' },
   ENTRADA_LIBERADA:  { icone: 'seta',       ajuda: 'Veículo autorizado a entrar' },
   PESAGEM:           { icone: 'balanca',    ajuda: 'Veículo em pesagem' },
+  PENDENTE_FLUXO:    { icone: 'relogio',    ajuda: 'Pesado, aguardando definição do fluxo' },
 };
 
 const estado = { lista: [], filtro: 'TODOS', pagina: 1, editando: null };
@@ -53,6 +55,27 @@ const dataHora = (iso) => {
 let ajustes = {};
 const salvar = () => salvarJSON(CHAVE, ajustes);
 let iniciado = false;
+
+// Status atual de um agendamento no monitoramento (a tela de Pesagem só mostra quem está em PESAGEM)
+export const statusDe = (id) => ajustes[id]?.status ?? STATUS_INICIAL;
+
+// Outras telas (Pesagem) se registram aqui para serem avisadas quando algum status mudar
+const ouvintesStatus = [];
+export const aoMudarStatus = (funcao) => { ouvintesStatus.push(funcao); };
+const avisarStatus = () => ouvintesStatus.forEach((f) => f());
+
+// Muda o status de um agendamento por código (ex.: depois da primeira pesagem)
+export function definirStatus(id, status) {
+  if (!ajustes[id] || !STATUS[status]) return false;
+  ajustes[id].status = status;
+  ajustes[id].atualizadoEm = new Date().toISOString();
+  salvar();
+  sincronizar();
+  verificarMudancas();
+  renderMonitoramento();
+  avisarStatus();
+  return true;
+}
 
 // Monta a lista a partir dos agendamentos confirmados. Agendamento novo entra com o status inicial;
 // agendamento cancelado sai da lista.
@@ -94,6 +117,7 @@ export function recarregar() {
   sincronizar();
   verificarMudancas();
   renderMonitoramento();
+  avisarStatus();
 }
 window.addEventListener('storage', (e) => { if (e.key === CHAVE) recarregar(); });
 
@@ -216,6 +240,7 @@ export function salvarDetalhe() {
   fechar('modal-monitoramento');
   toast(`Monitoramento ${m.id} atualizado.`);
   verificarMudancas();   // por último, para o alerta abrir depois de fechar o detalhe
+  avisarStatus();        // se voltou para "Pesagem", o veículo reaparece na tela de Pesagem
 }
 
 // ---------- Exportação ----------
