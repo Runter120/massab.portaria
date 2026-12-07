@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="CSS/style.css">
   <script type="module" src="JS/main.js"></script>
 </head>
+  <button id="btn-dark" type="button" aria-label="Alternar modo escuro" title="Modo escuro">🌙</button>
 <body>
 
   <!-- Ícones reutilizáveis: use com <svg class="icone"><use href="#i-nome"/></svg> -->
@@ -462,5 +463,27 @@
     </div>
   </div>
 
+  <script>
+    (function () {
+  const btn = document.getElementById('btn-dark');
+  const root = document.documentElement;
+
+  function aplicar(escuro) {
+    root.classList.toggle('dark', escuro);
+    btn.textContent = escuro ? '☀️' : '🌙';
+    try { localStorage.setItem('tema', escuro ? 'dark' : 'light'); } catch (e) {}
+  }
+
+  let salvo = null;
+  try { salvo = localStorage.getItem('tema'); } catch (e) {}
+  aplicar(salvo === 'dark');
+
+  btn.addEventListener('click', () => aplicar(!root.classList.contains('dark')));
+})();
+  </script>
+  
 </body>
 </html>
+
+
+
