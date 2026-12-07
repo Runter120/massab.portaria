@@ -144,12 +144,12 @@ const badge = (status) => `<span class="badge-status status-${status}">${STATUS[
 
 const linha = (m) => `
   <tr>
-    <td><span class="tag tag--protocolo">${esc(m.id)}</span></td>
+    <td>${badge(m.status)}</td>
     <td><strong>${esc(m.motorista)}</strong><small>${esc(m.placa)}</small></td>
     <td><strong>${esc(m.setor)}</strong><small>${esc(m.operacao)}</small></td>
     <td><strong>${formatDataBR(m.data)}</strong><small>${esc(m.horario)}</small></td>
     <td class="mono">${esc(m.dispositivo)}</td>
-    <td>${badge(m.status)}</td>
+    <td><span class="tag tag--protocolo">${esc(m.id)}</span></td>
     <td class="suave">${dataHora(m.atualizadoEm)}</td>
     <td class="direita"><button class="btn btn--contorno btn--sm" data-action="mon-detalhe" data-arg="${esc(m.id)}">Detalhes</button></td>
   </tr>`;
