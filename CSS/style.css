@@ -310,7 +310,12 @@ textarea.input { resize: none; }
   .filtros-mon { grid-template-columns: 4fr 3fr 5fr; }
   .filtros-pes { grid-template-columns: 1fr 2fr; }
 }
-@media (min-width: 1280px) { .stats { grid-template-columns: repeat(6, 1fr); } }
+
+/* 7 status em uma única linha */
+@media (min-width: 1024px) {
+  .stats { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; }
+  .stat { padding: 0.75rem; }
+}
 
 .tabela-wrap { overflow-x: auto; }
 .tabela { font-size: 0.875rem; text-align: left; }
