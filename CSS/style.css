@@ -725,3 +725,125 @@ textarea.input { resize: none; }
    ========================================================================== */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* iOS nao aumenta o texto ao girar */
 @supports (height: 100dvh) { body { min-height: 100dvh; } }         /* barra de enderecos do celular */
+
+/* ==========================================================================
+   MODO ESCURO
+   ========================================================================== */
+
+/* ---------- Botão flutuante (canto inferior direito) ---------- */
+#btn-dark {
+  position: fixed;
+  right: 1.25rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 65;                       /* acima da tela inicial (60), abaixo do toast (70) */
+  display: grid; place-items: center;
+  width: 3rem; height: 3rem;
+  border-radius: 50%;
+  font-size: 1.25rem; line-height: 1;
+  background: #1e293b; color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow: var(--sombra-forte);
+  transition: transform 0.15s;
+}
+#btn-dark:hover { transform: scale(1.08); }
+#btn-dark:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+
+/* esconde o botão enquanto um modal estiver aberto (a tela inicial continua com ele) */
+body:has(.overlay:not(.tela-inicial):not([hidden])) #btn-dark { display: none; }
+
+@media (max-width: 767px) {
+  #btn-dark { width: 2.75rem; height: 2.75rem; right: 0.875rem; bottom: max(0.875rem, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1025px) { .toast { right: 5.25rem; } }   /* toast não fica em cima do botão */
+@media print { #btn-dark { display: none; } }
+
+/* ---------- Tema escuro (só na tela; a impressão do comprovante continua clara) ---------- */
+@media screen {
+  html.dark {
+    color-scheme: dark;
+    --fundo: #0b1220;
+    --superficie: #111a2b;
+
+    --c50:  #162033; --c100: #1c2740; --c200: #2a3750; --c300: #3a4a66; --c400: #7c8ba3;
+    --c500: #94a3b8; --c600: #aab6c8; --c700: #cbd5e1; --c800: #e2e8f0; --c900: #f1f5f9;
+
+    --marca-clara: rgb(16 185 129 / 0.14);
+    --perigo-claro: rgb(220 38 38 / 0.16);
+    --foco: 0 0 0 3px rgb(16 185 129 / 0.28);
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sombra-forte: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+  }
+
+  /* superfícies que tinham #fff fixo (:where deixa a especificidade baixa,
+     então hover, ativo e desabilitado continuam funcionando) */
+  :where(html.dark) .card,
+  :where(html.dark) .input,
+  :where(html.dark) .btn--contorno,
+  :where(html.dark) .pill,
+  :where(html.dark) .opcao,
+  :where(html.dark) .horario,
+  :where(html.dark) .item,
+  :where(html.dark) .vazio,
+  :where(html.dark) .stat,
+  :where(html.dark) .status-opcao__corpo,
+  :where(html.dark) .modal,
+  :where(html.dark) .pes-totais,
+  :where(html.dark) .tela-inicial__card { background-color: var(--superficie); }
+
+  html.dark select.input {
+    background-color: var(--superficie);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  }
+  html.dark ::placeholder { color: var(--c400); }
+  html.dark .overlay { background: rgb(2 6 23 / 0.65); }
+  html.dark .overlay--tela { background: var(--fundo); }
+
+  /* barra superior e topo dos modais */
+  html.dark .navbar, html.dark .modal__topo { background: #064e3b; }
+  html.dark .nav__item.is-ativo { background: rgb(255 255 255 / 0.14); }
+
+  /* tela inicial */
+  html.dark .tela-inicial__marca, html.dark .tela-inicial__titulo { color: var(--c900); }
+
+  /* textos na cor da marca: versão mais clara para dar contraste */
+  html.dark .icone--marca,
+  html.dark .tag--protocolo,
+  html.dark .tag--marca,
+  html.dark .tag--confirmado,
+  html.dark .pill.is-feito,
+  html.dark .opcao.is-ativo,
+  html.dark .resumo__destaque,
+  html.dark .modal--centro .protocolo strong,
+  html.dark .icone-redondo--ok,
+  html.dark .btn--link:hover,
+  html.dark .horario:hover:not(:disabled):not(.is-selecionado),
+  html.dark .input::file-selector-button { color: #34d399; }
+
+  html.dark .tag--confirmado { border-color: rgb(16 185 129 / 0.35); }
+  html.dark .pill.is-feito { border-color: rgb(16 185 129 / 0.35); }
+
+  /* vermelhos e amarelos de alerta */
+  html.dark .tag--cancelado { color: #f87171; border-color: rgb(248 113 113 / 0.35); }
+  html.dark .btn--perigo-contorno { color: #f87171; border-color: rgb(248 113 113 / 0.4); }
+  html.dark .erro, html.dark .icone-redondo--perigo { color: #f87171; }
+  html.dark .pes-totais .is-alerta, html.dark .pes-aviso { color: #fbbf24; }
+
+  /* status do monitoramento (cartões, badges e seletor de status) */
+  html.dark .status-FLUXO_DEFINIDO    { --s: #c4b5fd; --sf: rgb(139 92 246 / .16); --sb: rgb(139 92 246 / .40); }
+  html.dark .status-DOC_VALIDADA      { --s: #6ee7b7; --sf: rgb(16 185 129 / .16);  --sb: rgb(16 185 129 / .40); }
+  html.dark .status-DOC_INVALIDADA    { --s: #fdba74; --sf: rgb(249 115 22 / .16);  --sb: rgb(249 115 22 / .40); }
+  html.dark .status-JORNADA_REPROVADA { --s: #fca5a5; --sf: rgb(239 68 68 / .16);   --sb: rgb(239 68 68 / .40); }
+  html.dark .status-ENTRADA_LIBERADA  { --s: #7dd3fc; --sf: rgb(14 165 233 / .16);  --sb: rgb(14 165 233 / .40); }
+  html.dark .status-PESAGEM           { --s: #fcd34d; --sf: rgb(245 158 11 / .16);  --sb: rgb(245 158 11 / .40); }
+  html.dark .status-PENDENTE_FLUXO    { --s: #a5b4fc; --sf: rgb(99 102 241 / .16);  --sb: rgb(99 102 241 / .40); }
+
+  /* ícone do status selecionado: fundo com a cor viva (a cor de texto ficou clara) */
+  html.dark .status-opcao input:checked + .status-opcao__corpo .status-opcao__icone {
+    background: var(--sd); border-color: var(--sd); color: #fff;
+  }
+
+  /* tabela, paginação e aviso */
+  html.dark .tabela tbody tr:hover { background: rgb(255 255 255 / 0.04); }
+  html.dark .paginacao { background: rgb(255 255 255 / 0.03); }
+  html.dark .toast { background: #1c2740; color: #f1f5f9; border: 1px solid var(--c300); }
+}
