@@ -455,7 +455,7 @@ textarea.input { resize: none; }
 
 /* ---------- Tela inicial (escolha de perfil) ---------- */
 .tela-inicial { z-index: 60; }
-.tela-inicial__card { width: 100%; max-width: 460px; padding: 2.5rem 2rem; background: #1b1c1f; border-radius: var(--raio-card); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.tela-inicial__card { width: 100%; max-width: 460px; padding: 2.5rem 2rem; background: #ffffff; border-radius: var(--raio-card); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
 .tela-inicial__logo { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; user-select: none; }
 .tela-inicial__marca { font-size: 3rem; line-height: 1; font-weight: 700; letter-spacing: -0.025em; color: var(--c600); }
 .tela-inicial__icone { width: 3.5rem; height: 3.5rem; }
